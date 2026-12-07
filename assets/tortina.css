@@ -144,14 +144,16 @@ html body .cats .cat span, html body .cats .cat b { font-weight: 800; font-size:
 .t-bnr--lg .t-bnr__title { font-size: clamp(44px, 6vw, 96px) !important; max-width: 10ch; }
 .t-bnr__lead { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.55; font-weight: 500; color: rgba(255, 255, 255, .94); max-width: 38ch; margin: 18px 0 26px; }
 .t-bnr--lg .btn { pointer-events: none; }
-.t-bnr__sticker { position: absolute; top: 28px; right: 28px; width: 112px; height: 112px; display: grid; place-content: center; text-align: center; background: #fff; color: var(--t-ink); -webkit-mask: var(--t-dot) center / 100% 100% no-repeat; mask: var(--t-dot) center / 100% 100% no-repeat; transform: rotate(10deg); animation: t-bob 5s ease-in-out infinite; }
-.t-bnr__sticker b { font: 900 40px/.9 "Montserrat", sans-serif; color: var(--t-pink); }
-.t-bnr__sticker small { font: 800 11px "Montserrat", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
 @keyframes t-bob { 50% { transform: rotate(4deg) translateY(-8px); } }
 
 .t-bnr--sm { min-height: clamp(230px, 21vw, 300px); align-items: center; }
 .t-bnr--pink { background: var(--t-pink); }
 .t-bnr--ink { background: var(--t-ink); }
+.t-bnr--photo { background: #FA90C5; color: var(--t-ink); }
+.t-bnr__bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 92% 70%; }
+.t-bnr--photo .t-bnr__title { color: var(--t-ink) !important; }
+.t-bnr--photo .t-script { color: var(--t-ink); }
+.t-bnr--photo .t-bnr__more { background: var(--t-ink); color: #fff; }
 .t-bnr--ink .t-script { color: var(--t-pink); }
 .t-bnr--sm .t-bnr__copy { padding: clamp(22px, 2.6vw, 40px); max-width: 58%; }
 .t-bnr--sm .t-script { font-size: clamp(24px, 2.2vw, 32px); margin: 0 0 -.1em .06em; }
@@ -170,9 +172,7 @@ html body .cats .cat span, html body .cats .cat b { font-weight: 800; font-size:
   .t-bnr--lg::before { background: linear-gradient(0deg, rgba(110, 0, 50, .86) 0%, rgba(110, 0, 50, .5) 45%, rgba(110, 0, 50, 0) 75%); }
   .t-bnr--lg .t-bnr__copy { padding: 26px 22px 28px; }
   .t-bnr__lead { margin: 12px 0 20px; }
-  .t-bnr__sticker { width: 84px; height: 84px; top: 18px; right: 18px; }
-  .t-bnr__sticker b { font-size: 30px; }
-  .t-bnr--sm { min-height: 210px; }
+      .t-bnr--sm { min-height: 210px; }
   .t-bnr--sm .t-bnr__copy { max-width: 62%; padding: 22px 0 22px 20px; }
   .t-bnr--sm .t-bnr__title { font-size: clamp(22px, 6.2vw, 30px) !important; }
   .t-bnr__media { width: 46%; right: -8%; }
@@ -321,8 +321,7 @@ html body .pdp .pdp__price { font-family: "Montserrat", sans-serif; font-weight:
 html body .pdp h1 { font-size: clamp(30px, 3.2vw, 46px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .t-marquee__track, .t-bnr__sticker, .t-jar img { animation: none; }
-  .t-bnr img { transition: none; }
+  .t-marquee__track,   .t-bnr img { transition: none; }
 }
 
 /* ---------- Header nav: categories that fit, the rest live in "All products" ---------- */
@@ -342,3 +341,7 @@ html body .abx-split__media img, html body .abx-tile img { border-radius: 28px; 
 .t-dotframe img { width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; }
 /* No nutrition data in the catalogue yet: hide the demo panel */
 html body .pdp-nutri, html body #nutrition { display: none !important; }
+
+/* ---------- Product card: Add sits right under the name ---------- */
+html body .pcard .pcard__name { min-height: 0; }
+html body .pcard .pw { padding-top: 0; margin-top: 6px; }

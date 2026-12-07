@@ -133,7 +133,7 @@
     var sec = $("[data-t-jars]"); if (!sec) return;
     var hdr = $(".header"); function setHdr() { if (hdr) document.documentElement.style.setProperty("--t-hdr", hdr.offsetHeight + "px"); } setHdr(); window.addEventListener("resize", setHdr);
     var jars = $$("[data-t-jar]", sec), dots = $$("[data-t-jar-dots] i", sec);
-    var nm = $("[data-t-label-name]", sec), ds = $("[data-t-label-desc]", sec), pr = $("[data-t-label-price]", sec), label = $("[data-t-label]", sec);
+    var nm = $("[data-t-label-name]", sec), ds = $("[data-t-label-desc]", sec), label = $("[data-t-label]", sec);
     var n = jars.length, step = 360 / n, active = -1, ticking = false;
     function paint() {
       ticking = false;
@@ -156,7 +156,7 @@
         active = act;
         var j = jars[act];
         label.classList.remove("is-swap"); void label.offsetWidth; label.classList.add("is-swap");
-        nm.textContent = j.dataset.name; ds.textContent = j.dataset.desc; pr.textContent = j.dataset.price;
+        nm.textContent = j.dataset.name; ds.textContent = j.dataset.desc;
         dots.forEach(function (d, k) { d.classList.toggle("is-on", k === act); });
         sec.dataset.jar = act;
       }

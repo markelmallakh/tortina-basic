@@ -1239,6 +1239,21 @@
     for (var r = 0; out.length < ranked.length; r++) order.forEach(function (c) { if (by[c][r]) out.push(by[c][r]); });
     return out.sort(pics);
   }
+  // Tortina: shelves only promote what the shopper's branch can sell right now.
+  // stock[branchId]: n > 0 in stock, -1 made to order, 0 sold out today, missing = not on that branch's menu.
+  function shelfBranchId() {
+    var tree = (window.OB_STORE && window.OB_STORE.branches) || {}, want = "O1 Mall", id = null, first = null;
+    try { var loc = JSON.parse(localStorage.getItem("ob-tortina-location") || "null"); if (loc && loc.district) want = loc.district; } catch (e) {}
+    Object.keys(tree).forEach(function (c) { Object.keys(tree[c]).forEach(function (a) { tree[c][a].forEach(function (b) {
+      var nm = String(b.name).replace(/^.*—\s*/, ""); if (!first) first = String(b.id); if (!id && nm === want) id = String(b.id);
+    }); }); });
+    return id || first;
+  }
+  function sellableHere(p, bid) {
+    if (!p.stock || !bid) return true;
+    var n = p.stock[bid];
+    return n !== undefined && n !== 0;
+  }
   // <div data-shelf="best|all|cat|p01,p02" data-limit="4">
   function fillShelves(root) {
     $$("[data-shelf]", root).forEach(function (el) {
@@ -1253,15 +1268,20 @@
       // showcase shelves only use products that have a photo (saved favourites always show)
       var pics = key !== "favs" && PRODUCTS.some(function (p) { return p.img; });
       if (pics) list = list.filter(function (p) { return p.img; });
+      // never promote something the shopper can't buy at their branch today (favourites / recently viewed keep their items)
+      var bid = shelfBranchId(), promo = key !== "favs" && key !== "viewed";
+      var ok = function (p) { return !promo || sellableHere(p, bid); };
+      list = list.filter(ok);
       // Recently viewed: once something has been viewed, top the row up with photo products from the same
       // categories (then any with photos) so it never sits half-empty
       if (key === "viewed" && list.length && list.length < limit) {
         var vcats = list.map(function (p) { return p.cat; });
-        PRODUCTS.filter(function (p) { return p.img && vcats.indexOf(p.cat) > -1 && list.indexOf(p) < 0; })
-          .concat(PRODUCTS.filter(function (p) { return p.img && vcats.indexOf(p.cat) < 0; }))
+        PRODUCTS.filter(function (p) { return p.img && sellableHere(p, bid) && vcats.indexOf(p.cat) > -1 && list.indexOf(p) < 0; })
+          .concat(PRODUCTS.filter(function (p) { return p.img && sellableHere(p, bid) && vcats.indexOf(p.cat) < 0; }))
           .forEach(function (p) { if (list.length < limit && list.indexOf(p) < 0) list.push(p); });
       }
-      if (list.length < limit && key !== "favs" && key !== "viewed") PRODUCTS.forEach(function (p) { if (list.length < limit && list.indexOf(p) < 0 && (!pics || p.img)) list.push(p); });
+      if (list.length < limit && key !== "favs" && key !== "viewed") PRODUCTS.slice().sort(function (a, b) { return (/best/i.test(b.badge || "") ? 1 : 0) - (/best/i.test(a.badge || "") ? 1 : 0); }).forEach(function (p) { if (list.length < limit && list.indexOf(p) < 0 && (!pics || p.img) && ok(p)) list.push(p); });
+      if (promo && document.body.dataset.page === "home") { var psec = el.closest("section"); if (psec) psec.hidden = !list.length; }
       el.innerHTML = list.slice(0, limit).map(cardHTML).join("");
       if (key === "viewed") { var vs = el.closest("[data-viewed-sec]"); if (vs) vs.hidden = !list.length; }
     });
