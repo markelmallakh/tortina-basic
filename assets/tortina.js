@@ -110,7 +110,7 @@
         (gone ? '<button type="button" class="t-avail__notify" data-t-notify><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Notify me</button></div>'
               : '<button type="button" class="t-avail__change" data-open="location">Change</button></div>') +
         '<details class="t-avail__all"><summary>Stock at all 22 branches</summary><div class="t-avail__cols"><div><h5>Cairo &amp; Giza</h5><ul>' + rows(false) + "</ul></div><div><h5>North Coast</h5><ul>" + rows(true) + "</ul></div></div></details>" + ncPrice + "</div>");
-      if (gone) notifyPopup(P);
+      if (gone) { document.body.classList.add("t-pdp-gone"); notifyPopup(P); }
     }
   }
 

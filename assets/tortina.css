@@ -407,3 +407,6 @@ html body .acct__user small { overflow-wrap: anywhere; }
 /* Sold-out box: bell icon instead of the grey dot */
 html body .t-avail__dot--bell { width: 40px; height: 40px; border-radius: 50%; background: var(--t-ink); color: #fff; place-items: center; }
 html body .t-avail__dot--bell svg { width: 20px; height: 20px; fill: none !important; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Sold out at the shopper's branch: no buying controls, only "Notify me" */
+body.t-pdp-gone .pdp__buy, body.t-pdp-gone [data-p-buy], body.t-pdp-gone .sticky-buy, body.t-pdp-gone .pdp-bar { display: none !important; }
