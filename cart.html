@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart — Tortina</title>
+  <meta name="description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta name="theme-color" content="#EC0383">
+  <link rel="icon" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tortina">
+  <meta property="og:title" content="Cart — Tortina">
+  <meta property="og:description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta property="og:image" content="images/brand/ig-cake-on-the-go-stack.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Yellowtail&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/tortina.css">
+  <script defer src="assets/store.js"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="assets/store-media.js"></script>
+  <script defer src="assets/tortina.js"></script>
+</head>
+<body data-page="cart">
+<div id="site-header"></div>
+<main>
+<div class="container page-head"><nav class="crumbs"><a href="index.html">Home</a><span data-i="right"></span><span>Cart</span></nav><h1>Your cart</h1></div>
+<section class="section--tight">
+  <div class="container">
+    <div data-cart-empty hidden></div>
+    <div class="cart-layout" data-cart-layout>
+      <div class="cart-table" data-cart-page></div>
+      <aside class="summary">
+        <h3>Order summary</h3>
+        <div data-cart-meter></div>
+        <div class="totals" data-cart-summary></div>
+        <a href="checkout.html" class="btn btn--primary btn--lg btn--block">Proceed to checkout</a>
+        <a href="shop.html" class="btn btn--ghost btn--block">Continue shopping</a>
+        <div class="row muted" style="font-size:12.5px;justify-content:center"><span data-i="lock" class="i-16"></span>Secure checkout · Promo codes &amp; wallet at next step</div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container"><div class="section-head"><h2>Complete your order</h2></div><div class="grid g-4" data-shelf="drinks" data-limit="4"></div></div>
+</section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

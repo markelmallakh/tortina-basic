@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile — Tortina</title>
+  <meta name="description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta name="theme-color" content="#EC0383">
+  <link rel="icon" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tortina">
+  <meta property="og:title" content="Profile — Tortina">
+  <meta property="og:description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta property="og:image" content="images/brand/ig-cake-on-the-go-stack.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Yellowtail&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/tortina.css">
+  <script defer blocking="render" src="assets/store.js"></script>
+  <script defer blocking="render" src="assets/app.js"></script>
+  <script defer src="assets/store-media.js"></script>
+  <script defer src="assets/tortina.js"></script>
+<style>@view-transition { navigation: auto; }</style>
+</head>
+<body data-page="account" data-account="profile">
+<div id="site-header"></div>
+<main>
+<div data-account-main>
+  <div class="acct__title"><h1>Profile &amp; security</h1></div>
+
+<div class="panel"><div class="panel__head"><h3>Profile photo</h3></div><div class="row photo-row"><span class="avatar avatar--lg" data-avatar-lg></span><div><p class="muted">JPG or PNG, max 2 MB.</p><div class="row" style="margin-top:10px;gap:8px"><button class="btn btn--secondary btn--sm"><span data-i="image" class="i-16"></span>Upload photo</button></div></div></div></div>
+<form class="panel stack" data-profile-form data-demo-form="Profile updated" data-reset="false">
+  <div class="panel__head" style="margin:0"><h3>Personal details</h3></div>
+  <div class="form-row"><label class="field"><span class="field__label">First name</span><input class="input" name="first" required></label><label class="field"><span class="field__label">Last name</span><input class="input" name="last" required></label></div>
+  <div class="form-row"><label class="field"><span class="field__label">Email</span><input class="input" type="email" name="email" required></label><label class="field"><span class="field__label">Phone</span><div class="phone"><span class="phone__code">🇪🇬 +20</span><input class="input" name="phone" type="tel" required pattern="[0-9]{10}"></div></label></div>
+  <div class="form-row"><label class="field"><span class="field__label">Birthday</span><input class="input" type="date" name="birthday"><span class="field__hint">We send you 200 points on your birthday</span></label><label class="field"><span class="field__label">Gender</span><select class="select"><option>Prefer not to say</option><option>Female</option><option>Male</option></select></label></div>
+  <div><button class="btn btn--primary">Save changes</button></div>
+</form>
+<div class="panel" style="border-color:color-mix(in srgb,var(--error) 30%,transparent)"><div class="panel__head"><h3>Delete account</h3></div><p class="muted" style="font-size:14px;margin-bottom:14px">This permanently removes your orders history, wallet balance and points.</p><button class="btn btn--danger btn--sm" onclick="confirm('Delete your account? This cannot be undone.')">Delete my account</button></div>
+
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

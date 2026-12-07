@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed — Tortina</title>
+  <meta name="description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta name="theme-color" content="#EC0383">
+  <link rel="icon" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tortina">
+  <meta property="og:title" content="Order confirmed — Tortina">
+  <meta property="og:description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta property="og:image" content="images/brand/ig-cake-on-the-go-stack.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Yellowtail&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/tortina.css">
+  <script defer src="assets/store.js"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="assets/store-media.js"></script>
+  <script defer src="assets/tortina.js"></script>
+</head>
+<body data-page="thankyou">
+<div id="site-header"></div>
+<main>
+<div class="container">
+  <div class="ty">
+    <div class="ty__icon"><span data-i="check" class="i-40"></span></div>
+    <h1>Thank you — your order is placed!</h1>
+    <p class="muted" style="margin-top:10px">We’ve sent a confirmation to <b data-ty-email></b>. You can track it anytime from your account.</p>
+    <div class="receipt-wrap">
+      <div class="receipt-feed" data-receipt>
+        <div class="panel receipt" style="text-align:left">
+          <div class="receipt__head"><span>Order <span data-ty-id></span></span><span data-receipt-time></span></div>
+          <div class="ty__grid receipt__info" data-ty-grid></div>
+          <div class="panel__head"><h3>Order summary</h3><span class="pill pill--brand">+<span data-ty-points></span> points earned</span></div>
+          <div data-ty-lines></div>
+          <div class="totals" data-ty-totals></div>
+          <div class="receipt__foot" aria-hidden="true"><span>Thank you for choosing <b data-receipt-brand></b></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="row wrap" style="justify-content:center;margin-top:24px"><a class="btn btn--primary btn--lg" href="shop.html">Continue shopping</a></div>
+  </div>
+</div>
+<section class="section section--surface"><div class="container"><div class="section-head"><h2>Recommended for you</h2></div><div class="grid g-4" data-shelf="meals" data-limit="4"></div></div></section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

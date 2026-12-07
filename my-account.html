@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account — Tortina</title>
+  <meta name="description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta name="theme-color" content="#EC0383">
+  <link rel="icon" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tortina">
+  <meta property="og:title" content="My account — Tortina">
+  <meta property="og:description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta property="og:image" content="images/brand/ig-cake-on-the-go-stack.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Yellowtail&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/tortina.css">
+  <script defer blocking="render" src="assets/store.js"></script>
+  <script defer blocking="render" src="assets/app.js"></script>
+  <script defer src="assets/store-media.js"></script>
+  <script defer src="assets/tortina.js"></script>
+<style>@view-transition { navigation: auto; }</style>
+</head>
+<body data-page="account" data-account="dashboard">
+<div id="site-header"></div>
+<main>
+<div data-account-main>
+  <div class="acct__title"><h1>Hi, <span data-user-first></span></h1></div>
+
+<a class="aorder" href="my-account-orders.html" data-active-card hidden></a>
+
+<div class="dash-hero">
+  <a class="mcard" href="my-account-points.html" aria-label="Loyalty points and tier">
+    <div class="mcard__top"><span class="mcard__label">Loyalty points</span></div>
+    <div class="mcard__pts"><b data-points-amt></b><span>points</span></div>
+    <div class="mcard__tier"><div class="mcard__bar"><span data-tier-bar></span></div><p data-tier-next></p></div>
+    <span class="w-go" data-i="right"></span>
+  </a>
+  <a class="wcard" href="my-account-wallet.html" aria-label="Wallet">
+    <small>Wallet balance</small>
+    <b data-wallet-amt></b>
+    <p>Never expires. Use it at checkout.</p>
+    <span class="w-go" data-i="right"></span>
+  </a>
+</div>
+
+<div class="panel"><div class="panel__head"><h3>Recent orders</h3><a class="link-more" href="my-account-orders.html">View all</a></div><div data-recent-orders></div></div>
+<div class="grid g-2">
+  <div class="panel"><div class="panel__head"><h3>Default address</h3><a class="link-more" href="my-account-addresses.html">Manage</a></div><div data-default-address></div></div>
+  <div class="panel help-card"><div class="panel__head"><h3>Need help?</h3></div><p class="muted">Our team replies within minutes during working hours.</p><div class="row wrap help-card__ctas"><a class="btn btn--secondary btn--sm" href="contact.html"><span data-i="chat" class="i-16"></span>Contact us</a><a class="btn btn--ghost btn--sm" href="faqs.html">Read FAQs</a></div></div>
+</div>
+<div class="panel"><div class="panel__head"><h3>Your favourites</h3><a class="link-more" href="my-account-favorites.html">See all</a></div><div class="grid g-4" data-shelf="favs" data-limit="4"></div></div>
+
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

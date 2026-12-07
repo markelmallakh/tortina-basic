@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallet — Tortina</title>
+  <meta name="description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta name="theme-color" content="#EC0383">
+  <link rel="icon" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tortina">
+  <meta property="og:title" content="Wallet — Tortina">
+  <meta property="og:description" content="Order Tortina cakes, gateaux, Cake on the Go jars, bowls, ice cream and Christmas pies online. Delivery or pickup from 22 branches in Cairo, Giza and the North Coast.">
+  <meta property="og:image" content="images/brand/ig-cake-on-the-go-stack.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Yellowtail&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/tortina.css">
+  <script defer blocking="render" src="assets/store.js"></script>
+  <script defer blocking="render" src="assets/app.js"></script>
+  <script defer src="assets/store-media.js"></script>
+  <script defer src="assets/tortina.js"></script>
+<style>@view-transition { navigation: auto; }</style>
+</head>
+<body data-page="account" data-account="wallet">
+<div id="site-header"></div>
+<main>
+<div data-account-main>
+  <div class="acct__title"><h1>Wallet</h1></div>
+
+<div class="wallet-hero">
+  <div class="wallet-hero__copy"><small>Available balance</small><b data-wallet-amt></b><p>Never expires. Use it at checkout.</p></div>
+  <div class="wallet-hero__ctas"><button type="button" class="btn btn--pop-light" data-open-voucher="wallet"><span data-i="ticket" class="i-18"></span>Apply voucher</button></div>
+</div>
+
+<div class="ways">
+  <div class="way way--1"><span class="way__icon"><span data-i="ticket"></span></span><b>Gift vouchers</b><p>Got a gift card? Apply its code and the amount lands here.</p></div>
+  <div class="way way--2"><span class="way__icon"><span data-i="coins"></span></span><b>Loyalty points</b><p>Every 10 points you redeem becomes EGP 1 of credit.</p></div>
+  <div class="way way--3"><span class="way__icon"><span data-i="refresh"></span></span><b>Refunds</b><p>Cancelled orders are refunded here instantly.</p></div>
+</div>
+
+<div class="panel"><div class="panel__head"><h3>Transactions</h3><div class="seg" data-tx-tabs><button type="button" class="is-active" data-f="all">All</button><button type="button" data-f="in">Added</button><button type="button" data-f="out">Spent</button></div></div><div data-tx></div></div>
+
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>
