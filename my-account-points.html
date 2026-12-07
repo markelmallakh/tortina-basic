@@ -57,14 +57,15 @@
 <div class="modal modal--sm" data-modal="redeem" role="dialog" aria-label="Redeem points">
   <div class="modal__head"><div><h3>Redeem points</h3><p class="modal__sub">Turn your points into wallet credit.</p></div><button type="button" class="icon-btn" data-close aria-label="Close"><span data-i="close"></span></button></div>
   <form class="modal__body redeem" data-redeem-form novalidate>
-    <span class="redeem__bal"><span data-i="coins" class="i-18"></span><b data-rd-bal></b> points available</span>
     <label class="redeem__field">
-      <span class="redeem__label">Points to redeem</span>
+      <span class="redeem__label">Points to redeem <em>· <b data-rd-bal></b> available</em></span>
       <input type="text" inputmode="numeric" autocomplete="off" data-rd-input aria-describedby="rd-hint">
       <button type="button" class="redeem__all" data-rd-all>All points</button>
     </label>
-    <div class="redeem__value"><span>You get</span><b data-rd-value>EGP 0</b><span>wallet credit</span></div>
-    <p class="redeem__hint" id="rd-hint">In steps of 100 · 100 points = <span data-rd-rate></span></p>
+    <div class="redeem__sum">
+      <div class="redeem__value"><span data-i="check" class="i-16"></span><span>You get</span><b data-rd-value>EGP 0</b><span>wallet credit</span></div>
+      <p class="redeem__hint" id="rd-hint">Steps of 100 · 100 pts = <span data-rd-rate></span></p>
+    </div>
     <p class="redeem__error" data-rd-error hidden></p>
   </form>
   <div class="modal__foot"><button type="button" class="btn btn--secondary" data-close>Cancel</button><button type="button" class="btn btn--primary" data-rd-confirm>Confirm redeem</button></div>

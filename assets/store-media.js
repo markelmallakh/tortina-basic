@@ -53,7 +53,10 @@
     if (!src || ph.querySelector(":scope > img")) return;
     var img = new Image();
     // The template fades photos in with .is-loaded (styles.css: .ph > img.is-loaded)
-    img.onload = function () { img.classList.add("is-loaded"); };
+    // A photo already shown once (cart lines re-render on every change) appears at once, no second fade.
+    var seen = window.__obSeen = window.__obSeen || {};
+    if (seen[src]) img.className = "is-loaded";
+    img.onload = function () { img.classList.add("is-loaded"); seen[src] = 1; };
     img.src = src;
     img.alt = alt || "";
     img.loading = "lazy";

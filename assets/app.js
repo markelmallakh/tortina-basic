@@ -150,8 +150,7 @@
   }
   function activeVouchers() { return voucherList().filter(function (v) { return !v.used; }).length; }
   var TIERS = [
-    { name: "Bronze", from: 0, perk: "1 point per 1 EGP" },
-    { name: "Silver", from: 1000, perk: "1.25× points" },
+    { name: "Silver", from: 0, perk: "1 point per 1 EGP" },
     { name: "Gold", from: 2500, perk: "1.5× points + free delivery" },
     { name: "Platinum", from: 5000, perk: "2× points + gifts" }
   ];
@@ -181,6 +180,10 @@
     if (S.products && S.products.length) {
       PRODUCTS = S.products;
       var withImg = PRODUCTS.filter(function (p) { return p.img; }), by = {}, cats = [];
+      // Tortina: demo cart / orders only use items the default branch (O1 Mall) can sell today
+      var o1 = null; Object.keys(S.branches || {}).forEach(function (c) { Object.keys(S.branches[c]).forEach(function (a) { S.branches[c][a].forEach(function (b) { if (/O1 Mall/.test(b.name)) o1 = String(b.id); }); }); });
+      var sellable = withImg.filter(function (p) { var n = p.stock && o1 ? p.stock[o1] : 1; return n !== undefined && n !== 0; });
+      if (sellable.length >= 8) withImg = sellable;
       (withImg.length ? withImg : PRODUCTS).forEach(function (p) { if (!by[p.cat]) { by[p.cat] = []; cats.push(p.cat); } by[p.cat].push(p); });
       for (var r = 0; SHOWCASE.length < (withImg.length || PRODUCTS.length); r++) cats.forEach(function (c) { if (by[c][r]) SHOWCASE.push(by[c][r]); });
       // Demo orders point at the template's products: re-point them at this store's photo products
@@ -1114,6 +1117,24 @@
       '<div class="ship-meter__main"><span class="ship-meter__text">' + (done ? "You've got <b>free delivery</b>" : "<b>" + money(left) + "</b> away from free delivery") + "</span>" +
       (done ? "" : '<span class="ship-meter__bar"><span style="width:' + pct + '%"></span></span>') + "</div></div>";
   }
+  // After a meter is painted: slide the bar from where it was, and celebrate only on the crossing.
+  function meterMotion(scope, sub) {
+    if (!scope) return;
+    var m = scope.querySelector(".ship-meter"); if (!m) return;
+    var pct = Math.min(100, (sub / CONFIG.freeShippingAt) * 100), done = pct >= 100;
+    var prevPct = scope.dataset.meterPct, prevDone = scope.dataset.meterDone;
+    var bar = m.querySelector(".ship-meter__bar span");
+    if (bar && prevPct !== undefined && +prevPct !== pct) {
+      bar.style.transition = "none"; bar.style.width = prevPct + "%";
+      requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.transition = ""; bar.style.width = pct + "%"; }); });
+    }
+    if (done && prevDone === "0" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      m.classList.add("is-party");
+      var ic = m.querySelector(".ship-meter__icon").getBoundingClientRect();
+      if (ic.width) confetti(ic.left + ic.width / 2, ic.top + ic.height / 2);
+    }
+    scope.dataset.meterPct = pct; scope.dataset.meterDone = done ? "1" : "0";
+  }
   function emptyCartHTML() {
     return '<div class="empty"><div class="empty__icon">' + icon("box", "i-28") + '</div><h3>Your cart is empty</h3><p class="muted">Browse the shop and add something you love.</p><a href="shop.html" class="btn btn--primary">Start shopping</a></div>';
   }
@@ -1128,6 +1149,7 @@
       foot.hidden = !lines.length;
       foot.innerHTML = shipMeterHTML(sub) + '<div class="totals"><div class="grand" style="border:0;padding:0"><span>Subtotal</span><span>' + money(sub) + '</span></div></div><p class="muted" style="font-size:12px;margin-top:-4px">Delivery and discounts are calculated at checkout.</p>' +
         '<a href="checkout.html" class="btn btn--primary btn--lg btn--block">Checkout</a><button type="button" class="btn btn--secondary btn--block" data-close>Continue shopping</button>';
+      meterMotion(foot, sub);
     }
     emit("cart-rendered");
   }
@@ -1891,7 +1913,7 @@
     $("[data-p-fav]").dataset.fav = p.id;
     if (p.badge) { var b = $("[data-p-badge]"); b.textContent = p.badge; b.hidden = false; }
     // Points you earn: 1 point per EGP 1, times your tier's multiplier
-    var mult = { Bronze: 1, Silver: 1.25, Gold: 1.5, Platinum: 2 }[tierOf().cur.name] || 1;
+    var mult = { Silver: 1, Gold: 1.5, Platinum: 2 }[tierOf().cur.name] || 1;
     $$("[data-p-points]").forEach(function (el) { el.textContent = Math.round(p.price * mult).toLocaleString(); });
     var shareBtn = $("[data-p-share]");
     if (shareBtn) shareBtn.addEventListener("click", function () {
@@ -1980,7 +2002,7 @@
       list.innerHTML = lines.map(function (l, i) { return lineHTML(l, i, true); }).join("");
       var delivery = sub >= CONFIG.freeShippingAt ? 0 : CONFIG.deliveryFee;
       var saved = lines.reduce(function (s, l) { return s + (l.p.old ? (l.p.old - l.p.price) * l.qty : 0); }, 0);
-      $("[data-cart-meter]").innerHTML = shipMeterHTML(sub);
+      $("[data-cart-meter]").innerHTML = shipMeterHTML(sub); meterMotion($("[data-cart-meter]"), sub);
       sum.innerHTML = '<div><span>Subtotal (' + cartCount() + ' items)</span><span>' + money(sub) + "</span></div>" +
         (saved ? '<div><span>You save</span><span class="neg">− ' + money(saved) + "</span></div>" : "") +
         "<div><span>Delivery</span><span>" + (delivery ? money(delivery) : '<b class="text-success">Free</b>') + "</span></div>" +
@@ -2601,20 +2623,12 @@
     $$("[data-tier-next-short]").forEach(function (el) { el.innerHTML = tierNextShort(tr); });
     $$("[data-points-life]").forEach(function (el) { el.textContent = lifetimePts().toLocaleString(); });
   }
-  // Wallet credit: every balance on the page counts up, glows, and a +amount floats out of it (Exception pattern)
+  // Wallet credit: every balance on the page counts up and glows
   function creditWallet(from, to) {
     var spot = $(".spotlight"), els = $$("[data-wallet-amt], [data-side-wallet]").filter(function (el) { return el.offsetParent !== null && (!spot || spot.contains(el) || !el.closest("[data-nav]")); });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || to === from) { $$("[data-wallet-amt], [data-side-wallet]").forEach(function (el) { el.textContent = money(to); }); return; }
-    els.forEach(function (el) {
-      var r = el.getBoundingClientRect(), pill = document.createElement("span");
-      pill.className = "credit-delta";
-      pill.textContent = (to > from ? "+ " : "− ") + money(Math.abs(to - from));
-      pill.style.left = r.left + r.width / 2 + "px";
-      pill.style.top = r.top - 8 + "px";
-      document.body.appendChild(pill);
-      setTimeout(function () { pill.remove(); }, 1700);
-      el.classList.remove("is-credit"); void el.offsetWidth; el.classList.add("is-credit");
-    });
+    // Only the count-up and glow: no floating "+ amount" badge on top of the number.
+    els.forEach(function (el) { el.classList.remove("is-credit"); void el.offsetWidth; el.classList.add("is-credit"); });
     var t0 = null, dur = 1100;
     function step(ts) {
       if (t0 === null) t0 = ts;

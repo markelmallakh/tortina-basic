@@ -351,3 +351,27 @@ html body .pdp-nutri, html body #nutrition { display: none !important; }
 /* ---------- Product card: Add sits right under the name ---------- */
 html body .pcard .pcard__name { min-height: 0; }
 html body .pcard .pw { padding-top: 0; margin-top: 6px; }
+
+/* Free-delivery meter: a short pop when the shopper crosses the threshold */
+.ship-meter.is-party { animation: tMeterGlow 1.2s ease-out; }
+.ship-meter.is-party .ship-meter__icon { animation: tMeterPop .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes tMeterPop { 0% { transform: scale(.4) rotate(-20deg); } 60% { transform: scale(1.35) rotate(8deg); } 100% { transform: none; } }
+@keyframes tMeterGlow { 0% { box-shadow: 0 0 0 0 rgba(236, 3, 131, .45); } 100% { box-shadow: 0 0 0 14px rgba(236, 3, 131, 0); } }
+@media (prefers-reduced-motion: reduce) { .ship-meter.is-party, .ship-meter.is-party .ship-meter__icon { animation: none; } }
+
+/* Redeem points popup: compact */
+html body .modal[data-modal="redeem"] .redeem { gap: 10px; }
+html body .modal[data-modal="redeem"] .redeem__field { padding: 10px 112px 10px 16px; border-radius: 14px; }
+html body .modal[data-modal="redeem"] .redeem__label { font-size: 12px; }
+html body .modal[data-modal="redeem"] .redeem__label em { font-style: normal; font-weight: 500; }
+html body .modal[data-modal="redeem"] .redeem__field input { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2; }
+html body .modal[data-modal="redeem"] .redeem__all { height: 32px; padding: 0 14px; font-size: 11px; box-shadow: none; }
+html body .modal[data-modal="redeem"] .redeem__sum { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+html body .modal[data-modal="redeem"] .redeem__value { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px 5px 8px; border-radius: 999px; font-size: 13px; }
+html body .modal[data-modal="redeem"] .redeem__value b { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0; }
+html body .modal[data-modal="redeem"] .redeem__value .i { width: 16px; height: 16px; }
+html body .modal[data-modal="redeem"] .redeem__hint { font-size: 12px; margin: 0; }
+
+/* Three tiers only: Silver, Gold, Platinum */
+html body .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 767px) { html body .tiers { grid-template-columns: 1fr; } }
