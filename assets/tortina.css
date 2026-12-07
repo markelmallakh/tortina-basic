@@ -375,3 +375,8 @@ html body .modal[data-modal="redeem"] .redeem__hint { font-size: 12px; margin: 0
 /* Three tiers only: Silver, Gold, Platinum */
 html body .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 767px) { html body .tiers { grid-template-columns: 1fr; } }
+
+/* Account sidebar: wider, and long emails never overflow the card */
+@media (min-width: 1025px) { html body .acct { grid-template-columns: 312px minmax(0, 1fr); } }
+html body .acct__user > div { min-width: 0; }
+html body .acct__user small { overflow-wrap: anywhere; }
