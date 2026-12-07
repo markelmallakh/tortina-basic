@@ -94,6 +94,7 @@
     var P = byId[pid] || PRODUCTS[0];
     var anchor = $("[data-p-buy]");
     if (P && P.stock && anchor) {
+      var bellIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
       var here = stockAt(P, BR), gone = here.k === "out" || here.k === "none";
       var rows = function (nc) {
         return BRANCHES.filter(function (b) { return b.nc === nc; }).map(function (b) {
@@ -104,7 +105,7 @@
       };
       var ncPrice = P.priceNC && P.priceNC !== P.price ? '<p class="t-avail__note">North Coast branches: <b>' + money(P.priceNC) + "</b></p>" : "";
       anchor.insertAdjacentHTML("afterend",
-        '<div class="t-avail t-avail--' + here.k + '"><div class="t-avail__head"><span class="t-avail__dot">' + dotIcon + "</span><div><b>" + esc(here.t || "") + "</b><small>" +
+        '<div class="t-avail t-avail--' + here.k + '"><div class="t-avail__head"><span class="t-avail__dot' + (gone ? " t-avail__dot--bell" : "") + '">' + (gone ? bellIcon : dotIcon) + "</span><div><b>" + esc(here.t || "") + "</b><small>" +
         (gone ? "Get an email the moment it’s back." : "Ready for pickup or delivery today.") + "</small></div>" +
         (gone ? '<button type="button" class="t-avail__notify" data-t-notify><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Notify me</button></div>'
               : '<button type="button" class="t-avail__change" data-open="location">Change</button></div>') +

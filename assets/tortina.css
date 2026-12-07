@@ -403,3 +403,7 @@ html body .acct__user small { overflow-wrap: anywhere; }
 .t-notify__check svg { width: 100%; height: 100%; fill: var(--t-pink); }
 .t-notify__done h4 { margin: 4px 0 0; font: 900 22px "Montserrat", sans-serif; text-transform: uppercase; }
 .t-notify__done p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+
+/* Sold-out box: bell icon instead of the grey dot */
+html body .t-avail__dot--bell { width: 40px; height: 40px; border-radius: 50%; background: var(--t-ink); color: #fff; place-items: center; }
+html body .t-avail__dot--bell svg { width: 20px; height: 20px; fill: none !important; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
