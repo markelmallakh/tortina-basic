@@ -94,7 +94,7 @@
     var P = byId[pid] || PRODUCTS[0];
     var anchor = $("[data-p-buy]");
     if (P && P.stock && anchor) {
-      var here = stockAt(P, BR);
+      var here = stockAt(P, BR), gone = here.k === "out" || here.k === "none";
       var rows = function (nc) {
         return BRANCHES.filter(function (b) { return b.nc === nc; }).map(function (b) {
           var s = stockAt(P, b);
@@ -105,10 +105,52 @@
       var ncPrice = P.priceNC && P.priceNC !== P.price ? '<p class="t-avail__note">North Coast branches: <b>' + money(P.priceNC) + "</b></p>" : "";
       anchor.insertAdjacentHTML("afterend",
         '<div class="t-avail t-avail--' + here.k + '"><div class="t-avail__head"><span class="t-avail__dot">' + dotIcon + "</span><div><b>" + esc(here.t || "") + "</b><small>" +
-        (here.k === "out" ? "Order ahead for tomorrow, or pick another branch below." : here.k === "none" ? "Pick a branch that has it below." : "Ready for pickup or delivery today.") + "</small></div>" +
-        '<button type="button" class="t-avail__change" data-open="location">Change</button></div>' +
+        (gone ? "Get an email the moment it’s back." : "Ready for pickup or delivery today.") + "</small></div>" +
+        (gone ? '<button type="button" class="t-avail__notify" data-t-notify><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Notify me</button></div>'
+              : '<button type="button" class="t-avail__change" data-open="location">Change</button></div>') +
         '<details class="t-avail__all"><summary>Stock at all 22 branches</summary><div class="t-avail__cols"><div><h5>Cairo &amp; Giza</h5><ul>' + rows(false) + "</ul></div><div><h5>North Coast</h5><ul>" + rows(true) + "</ul></div></div></details>" + ncPrice + "</div>");
+      if (gone) notifyPopup(P);
     }
+  }
+
+  /* ---------- Sold out: "Notify me" popup collects an email ---------- */
+  function notifyPopup(P) {
+    var KEY = "ob-tortina-notify", where = BR ? "Tortina " + BR.name : "your branch";
+    var list = function () { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } };
+    var x = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    document.body.insertAdjacentHTML("beforeend",
+      '<div class="modal modal--sm t-notify" data-modal="t-notify" role="dialog" aria-modal="true" aria-labelledby="t-notify-title">' +
+        '<div class="modal__head"><div><h3 id="t-notify-title">Notify me</h3><p class="modal__sub">We’ll email you when it’s back at ' + esc(where) + '.</p></div><button type="button" class="icon-btn" data-close aria-label="Close">' + x + "</button></div>" +
+        '<form class="modal__body t-notify__form" novalidate>' +
+          '<div class="t-notify__item"><img alt="" data-t-notify-img><div><b>' + esc(P.name) + "</b><span>" + money(P.price) + "</span></div></div>" +
+          '<label class="t-notify__field"><span>Your email</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required></label>' +
+          '<p class="t-notify__err" role="alert" hidden>Please enter a valid email.</p>' +
+          '<button type="submit" class="btn btn--primary btn--lg btn--block">Notify me</button>' +
+          '<p class="t-notify__fine">One email when it’s back. Nothing else.</p>' +
+        "</form>" +
+        '<div class="modal__body t-notify__done" hidden><span class="t-notify__check" aria-hidden="true">' + dotIcon + '</span><h4>You’re on the list.</h4><p>We’ll email <b data-t-notify-to></b> as soon as ' + esc(P.name) + " is back at " + esc(where) + '.</p><button type="button" class="btn btn--secondary btn--block" data-close>Done</button></div>' +
+      "</div>");
+    var m = $('[data-modal="t-notify"]'), form = $(".t-notify__form", m), input = form.elements.email, err = $(".t-notify__err", m), done = $(".t-notify__done", m);
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest("[data-t-notify]")) return;
+      var pic = $(".pdp img"); $("[data-t-notify-img]", m).src = pic ? pic.currentSrc || pic.src : "";
+      var mine = list().filter(function (r) { return r.id === P.id && r.branch === (BR && BR.id); })[0];
+      form.hidden = !!mine; done.hidden = !mine; if (mine) $("[data-t-notify-to]", m).textContent = mine.email;
+      var opener = document.querySelector('[data-open="t-notify"]') || document.createElement("button");
+      opener.setAttribute("data-open", "t-notify"); opener.hidden = true; if (!opener.parentNode) document.body.appendChild(opener);
+      opener.click();
+      if (!mine) setTimeout(function () { input.focus(); }, 120);
+    });
+    input.addEventListener("input", function () { err.hidden = true; input.removeAttribute("aria-invalid"); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.hidden = false; input.setAttribute("aria-invalid", "true"); input.focus(); return; }
+      var l = list(); l.push({ id: P.id, branch: BR && BR.id, email: v, at: Date.now() }); localStorage.setItem(KEY, JSON.stringify(l));
+      $("[data-t-notify-to]", m).textContent = v; form.hidden = true; done.hidden = false;
+      var btn = $("[data-t-notify]"); if (btn) { btn.classList.add("is-set"); btn.lastChild.textContent = "On the list"; }
+    });
+    if (list().some(function (r) { return r.id === P.id && r.branch === (BR && BR.id); })) { var b = $("[data-t-notify]"); if (b) { b.classList.add("is-set"); b.lastChild.textContent = "On the list"; } }
   }
 
   /* ---------- Reveal on scroll ---------- */

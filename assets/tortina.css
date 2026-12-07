@@ -380,3 +380,26 @@ html body .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (min-width: 1025px) { html body .acct { grid-template-columns: 312px minmax(0, 1fr); } }
 html body .acct__user > div { min-width: 0; }
 html body .acct__user small { overflow-wrap: anywhere; }
+
+/* Sold out: "Notify me" instead of "Change" */
+.t-avail__notify { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--t-ink); color: #fff; font: 800 11.5px "Montserrat", sans-serif; text-transform: uppercase; letter-spacing: .05em; transition: transform .2s, background-color .2s; }
+.t-avail__notify svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.t-avail__notify:hover { transform: translateY(-1px); background: #000; }
+.t-avail__notify.is-set { background: #E7F4EC; color: #157347; }
+.t-notify__form { display: grid; gap: 12px; }
+.t-notify__item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px; background: var(--t-paper); }
+.t-notify__item img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; background: var(--t-blush-2); }
+.t-notify__item b { display: block; font-size: 14px; line-height: 1.3; }
+.t-notify__item span { font-size: 13px; color: var(--muted); }
+.t-notify__field { display: grid; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.t-notify__field input { height: 50px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; font: 500 15px var(--font-body, inherit); color: var(--ink); outline: 0; transition: border-color .2s, box-shadow .2s; }
+.t-notify__field input:focus { border-color: var(--t-ink); box-shadow: 0 0 0 4px rgba(219, 0, 125, .14); }
+.t-notify__field input[aria-invalid="true"] { border-color: var(--error, #C62828); }
+.t-notify__err { margin: -4px 0 0; font-size: 13px; font-weight: 600; color: var(--error, #C62828); }
+.t-notify__fine { margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+.t-notify__done { display: grid; justify-items: center; gap: 8px; text-align: center; padding-bottom: 26px; }
+.t-notify__done[hidden], .t-notify__form[hidden] { display: none; }
+.t-notify__check { width: 52px; height: 52px; display: grid; animation: tMeterPop .6s cubic-bezier(.3, 1.6, .5, 1); }
+.t-notify__check svg { width: 100%; height: 100%; fill: var(--t-pink); }
+.t-notify__done h4 { margin: 4px 0 0; font: 900 22px "Montserrat", sans-serif; text-transform: uppercase; }
+.t-notify__done p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
