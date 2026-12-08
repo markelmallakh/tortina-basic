@@ -410,3 +410,10 @@ html body .t-avail__dot--bell svg { width: 20px; height: 20px; fill: none !impor
 
 /* Sold out at the shopper's branch: no buying controls, only "Notify me" */
 body.t-pdp-gone .pdp__buy, body.t-pdp-gone [data-p-buy], body.t-pdp-gone .sticky-buy, body.t-pdp-gone .pdp-bar { display: none !important; }
+
+/* ---------- Category circles on phones/tablets: a bit smaller, rows centred ---------- */
+@media (max-width: 899px) {
+  html[data-ly-cats="circles"] body [data-cats-v="circles"].cats { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 22px 10px; }
+  html[data-ly-cats="circles"] body [data-cats-v="circles"] .cat { width: calc((100% - 20px) / 3); }
+  html body [data-cats-v="circles"] .cat .ph { width: 78%; justify-self: center; }
+}
